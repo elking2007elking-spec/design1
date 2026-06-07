@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOHAMED WALID BAYOUMI | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #0c0f1a;
+  --bg-deep: #080a13;
+  --panel: rgba(18, 24, 44, 0.75);
+  --panel-hover: rgba(24, 34, 62, 0.92);
+  --border: rgba(180, 160, 90, 0.15);
+  --border-hover: rgba(200, 168, 80, 0.45);
+  --gold: #c9a84c;
+  --gold-bright: #f0d080;
+  --gold-pale: rgba(201, 168, 76, 0.12);
+  --teal: #4ecdc4;
+  --teal-soft: rgba(78, 205, 196, 0.12);
+  --teal-glow: rgba(78, 205, 196, 0.25);
+  --rose: #e8957a;
+  --text: #dde4f0;
+  --text-muted: #8a96b8;
+  --text-dim: #5a6382;
+  font-family: 'Raleway', sans-serif;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+.bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+#starfield {
+  position: absolute;
+  inset: 0;
+  opacity: 0.7;
+}
+.aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  animation: auroraFloat 18s ease-in-out infinite alternate;
+  opacity: 0.18;
+}
+.aurora-1 {
+  width: 700px; height: 400px;
+  top: -100px; left: -150px;
+  background: radial-gradient(ellipse, #2a7a6e 0%, #0f4a5c 60%, transparent 100%);
+  animation-delay: 0s;
+}
+.aurora-2 {
+  width: 600px; height: 500px;
+  top: 10%; right: -200px;
+  background: radial-gradient(ellipse, #7a5c1a 0%, #3a2a08 60%, transparent 100%);
+  animation-delay: -6s;
+  animation-duration: 22s;
+  opacity: 0.14;
+}
+.aurora-3 {
+  width: 500px; height: 350px;
+  bottom: 10%; left: 20%;
+  background: radial-gradient(ellipse, #1a3a7a 0%, #0a1a4a 60%, transparent 100%);
+  animation-delay: -12s;
+  animation-duration: 20s;
+  opacity: 0.15;
+}
+.nebula-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.08;
+  animation: nebulaPulse 12s ease-in-out infinite alternate;
+}
+.nb-1 {
+  width: 900px; height: 900px;
+  top: -300px; right: -300px;
+  background: radial-gradient(circle, #c9a84c 0%, transparent 70%);
+  animation-delay: -4s;
+}
+.nb-2 {
+  width: 700px; height: 700px;
+  bottom: -200px; left: -200px;
+  background: radial-gradient(circle, #4ecdc4 0%, transparent 70%);
+  animation-delay: -8s;
+  opacity: 0.06;
+}
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201, 168, 76, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 168, 76, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 100%);
+}
+@keyframes auroraFloat {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(40px, 30px) scale(1.08); }
+  100% { transform: translate(-30px, 50px) scale(0.95); }
+}
+@keyframes nebulaPulse {
+  0%   { opacity: 0.06; transform: scale(1); }
+  100% { opacity: 0.12; transform: scale(1.1); }
+}
+.page-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 28px 64px;
+}
+.site-header {
+  text-align: center;
+  padding: 56px 0 64px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.eyebrow-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.deco-line {
+  flex: 1;
+  max-width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.name-wrapper {
+  position: relative;
+  display: inline-block;
+  padding: 0 20px;
+}
+.name-ornament {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  display: block;
+}
+.name-ornament svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.hero-name {
+  font-family: 'Cinzel Decorative', serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  line-height: 1;
+  padding: 4px 0;
+}
+.name-first {
+  font-size: clamp(2.4rem, 5vw, 4.6rem);
+  font-weight: 700;
+  color: transparent;
+  background: linear-gradient(135deg, #c9a84c 0%, #f0d080 40%, #c9a84c 60%, #f0d080 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  letter-spacing: 0.22em;
+  filter: drop-shadow(0 0 24px rgba(240, 208, 128, 0.4));
+  animation: nameShimmer 4s ease-in-out infinite;
+  background-size: 200% 100%;
+}
+.name-middle {
+  font-size: clamp(1.6rem, 3vw, 2.9rem);
+  font-weight: 700;
+  color: transparent;
+  background: linear-gradient(135deg, #4ecdc4 0%, #7ee8e2 50%, #4ecdc4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  letter-spacing: 0.45em;
+  filter: drop-shadow(0 0 16px rgba(78, 205, 196, 0.35));
+  background-size: 200% 100%;
+  animation: nameShimmer2 5s ease-in-out infinite;
+}
+.name-last {
+  font-size: clamp(2.4rem, 5vw, 4.6rem);
+  font-weight: 700;
+  color: transparent;
+  background: linear-gradient(135deg, #c9a84c 0%, #f0d080 40%, #c9a84c 60%, #f0d080 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  letter-spacing: 0.22em;
+  filter: drop-shadow(0 0 24px rgba(240, 208, 128, 0.4));
+  animation: nameShimmer 4s ease-in-out infinite reverse;
+  background-size: 200% 100%;
+}
+@keyframes nameShimmer {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes nameShimmer2 {
+  0%   { background-position: 100% 50%; }
+  50%  { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+.hero-title-badge {
+  display: inline-block;
+  margin: 22px auto 0;
+  padding: 7px 28px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.88rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--teal);
+  border: 1px solid rgba(78, 205, 196, 0.3);
+  border-radius: 2px;
+  background: rgba(78, 205, 196, 0.06);
+  position: relative;
+}
+.hero-title-badge::before,
+.hero-title-badge::after {
+  content: '◈';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.7rem;
+  color: var(--gold);
+  opacity: 0.7;
+}
+.hero-title-badge::before { left: 8px; }
+.hero-title-badge::after  { right: 8px; }
+.hero-copy {
+  max-width: 680px;
+  margin: 24px auto 0;
+  line-height: 1.9;
+  color: var(--text-muted);
+  font-size: 1rem;
+  font-weight: 400;
+}
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+.contact-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  background: var(--gold-pale);
+  color: var(--gold-bright);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: all 0.3s ease;
+}
+.contact-chip:hover {
+  border-color: var(--gold);
+  background: rgba(201, 168, 76, 0.2);
+  box-shadow: 0 0 18px rgba(201, 168, 76, 0.2);
+  transform: translateY(-2px);
+}
+.contact-chip svg { color: var(--gold); flex-shrink: 0; }
+.projects-section { margin-top: 64px; }
+.section-heading {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.section-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.deco-diamond { color: var(--gold); font-size: 0.65rem; opacity: 0.7; }
+.section-label {
+  color: var(--teal);
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.1em;
+  margin-bottom: 14px;
+}
+.section-underline {
+  width: 80px;
+  height: 2px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--teal), var(--gold), transparent);
+  border-radius: 2px;
+}
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.project-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.3s cubic-bezier(.22,.68,0,1.2), border-color 0.3s ease, box-shadow 0.3s ease;
+  opacity: 0;
+  transform: translateY(28px);
+}
+.project-card.visible {
+  animation: cardIn 0.6s cubic-bezier(.22,.68,0,1.2) var(--card-delay, 0s) forwards;
+}
+@keyframes cardIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 24px; height: 24px;
+  border-top: 1.5px solid var(--gold);
+  border-left: 1.5px solid var(--gold);
+  border-radius: 16px 0 0 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+.project-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 24px; height: 24px;
+  border-bottom: 1.5px solid var(--teal);
+  border-right: 1.5px solid var(--teal);
+  border-radius: 0 0 16px 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+.project-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--border-hover);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35), 0 0 40px rgba(201,168,76,0.08);
+  background: var(--panel-hover);
+}
+.project-card:hover::before,
+.project-card:hover::after { opacity: 1; }
+.card-img-wrap {
+  position: relative;
+  overflow: hidden;
+}
+.card-img-wrap img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease, filter 0.3s ease;
+  filter: saturate(0.85) brightness(0.92);
+}
+.project-card:hover .card-img-wrap img {
+  transform: scale(1.06);
+  filter: saturate(1) brightness(1);
+}
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(12,18,36,0.7), rgba(26,46,88,0.5));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.project-card:hover .card-overlay { opacity: 1; }
+.view-btn {
+  padding: 9px 22px;
+  border: 1px solid var(--gold-bright);
+  border-radius: 100px;
+  color: var(--gold-bright);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: translateY(8px);
+  transition: transform 0.3s ease;
+}
+.project-card:hover .view-btn { transform: translateY(0); }
+.project-link { display: block; color: inherit; text-decoration: none; }
+.project-card h3 {
+  margin: 18px 22px 10px;
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.06em;
+  transition: color 0.2s ease;
+}
+.project-card:hover h3 { color: var(--gold-bright); }
+.project-card p {
+  margin: 0 22px 16px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  font-size: 0.88rem;
+}
+.card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 22px 20px;
+}
+.tag {
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(78,205,196,0.08);
+  border: 1px solid rgba(78,205,196,0.22);
+  color: var(--teal);
+}
+.site-footer {
+  text-align: center;
+  padding: 48px 0 0;
+  border-top: 1px solid var(--border);
+  margin-top: 64px;
+}
+.footer-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.25em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+.footer-ornament .deco-diamond { color: var(--gold); opacity: 0.5; }
+@media (max-width: 1020px) {
+  .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .page-shell { padding: 24px 16px 48px; }
+  .site-header { padding: 40px 0 48px; }
+  .hero-name { gap: 4px; }
+  .name-ornament { max-width: 320px; }
+  .projects-grid { grid-template-columns: 1fr; gap: 20px; }
+  .card-img-wrap img { height: 190px; }
+  .contact-row { flex-direction: column; align-items: center; }
+}
+  </style>
+</head>
+<body>
+
+  <div class="bg-canvas">
+    <canvas id="starfield"></canvas>
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+    <div class="nebula-blob nb-1"></div>
+    <div class="nebula-blob nb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="eyebrow-row">
+        <span class="deco-line"></span>
+        <p class="eyebrow">✦ Portfolio ✦</p>
+        <span class="deco-line"></span>
+      </div>
+
+      <div class="name-wrapper">
+        <div class="name-ornament top-ornament">
+          <svg viewBox="0 0 400 30" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="transparent"/>
+                <stop offset="30%" stop-color="#c9a84c"/>
+                <stop offset="50%" stop-color="#f0d080"/>
+                <stop offset="70%" stop-color="#c9a84c"/>
+                <stop offset="100%" stop-color="transparent"/>
+              </linearGradient>
+            </defs>
+            <line x1="0" y1="15" x2="145" y2="15" stroke="url(#goldGrad)" stroke-width="1"/>
+            <polygon points="150,15 158,8 166,15 158,22" fill="none" stroke="url(#goldGrad)" stroke-width="1"/>
+            <circle cx="185" cy="15" r="4" fill="none" stroke="url(#goldGrad)" stroke-width="1"/>
+            <circle cx="200" cy="15" r="7" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
+            <circle cx="215" cy="15" r="4" fill="none" stroke="url(#goldGrad)" stroke-width="1"/>
+            <polygon points="234,15 242,8 250,15 242,22" fill="none" stroke="url(#goldGrad)" stroke-width="1"/>
+            <line x1="255" y1="15" x2="400" y2="15" stroke="url(#goldGrad)" stroke-width="1"/>
+          </svg>
+        </div>
+
+        <h1 class="hero-name">
+          <span class="name-first">MOHAMED</span>
+          <span class="name-middle">WALID</span>
+          <span class="name-last">BAYOUMI</span>
+        </h1>
+
+        <div class="name-ornament bottom-ornament">
+          <svg viewBox="0 0 400 40" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="transparent"/>
+                <stop offset="30%" stop-color="#c9a84c"/>
+                <stop offset="50%" stop-color="#f0d080"/>
+                <stop offset="70%" stop-color="#c9a84c"/>
+                <stop offset="100%" stop-color="transparent"/>
+              </linearGradient>
+            </defs>
+            <line x1="0" y1="10" x2="130" y2="10" stroke="url(#goldGrad2)" stroke-width="0.8"/>
+            <path d="M135,10 L155,30 L175,10" fill="none" stroke="url(#goldGrad2)" stroke-width="1"/>
+            <circle cx="200" cy="20" r="3" fill="#c9a84c" opacity="0.6"/>
+            <path d="M225,10 L245,30 L265,10" fill="none" stroke="url(#goldGrad2)" stroke-width="1"/>
+            <line x1="270" y1="10" x2="400" y2="10" stroke="url(#goldGrad2)" stroke-width="0.8"/>
+          </svg>
+        </div>
+      </div>
+
+      <p class="hero-title-badge">Frontend Engineer</p>
+
+      <p class="hero-copy">
+        Specialized in building complex, dynamic, and visually captivating web applications.
+        Crafting high-performance frontend experiences where design meets precision engineering.
+      </p>
+
+      <div class="contact-row">
+        <a class="contact-chip" href="mailto:elking2007elking@gmail.com">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          elking2007elking@gmail.com
+        </a>
+        <a class="contact-chip" href="tel:+201222620735">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.93 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.89 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +201222620735
+        </a>
+        <a class="contact-chip" href="tel:+201552131156">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.93 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.89 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +201552131156
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="projects-section">
+        <div class="section-heading">
+          <div class="section-label-row">
+            <span class="deco-diamond">◆</span>
+            <span class="section-label">Featured Work</span>
+            <span class="deco-diamond">◆</span>
+          </div>
+          <h2 class="section-title">Projects</h2>
+          <div class="section-underline"></div>
+        </div>
+
+        <div class="projects-grid">
+
+          <article class="project-card" style="--card-delay:0.05s">
+            <a class="project-link" href="https://elking2007elking-spec.github.io/ocean-wonders/" target="_blank" rel="noreferrer">
+              <div class="card-img-wrap">
+                <img src="images/ocean.jpg" alt="Ocean Wonders" />
+                <div class="card-overlay"><span class="view-btn">View Project →</span></div>
+              </div>
+              <h3>Ocean Wonders</h3>
+            </a>
+            <p>A conceptual ticket booking platform for an aquatic museum, featuring an online reservation system for both museum entry and marine documentary cinema seats.</p>
+            <div class="card-footer"><span class="tag">Booking</span><span class="tag">UI/UX</span></div>
+          </article>
+
+          <article class="project-card" style="--card-delay:0.1s">
+            <a class="project-link" href="https://elking2007elking-spec.github.io/GEM/" target="_blank" rel="noreferrer">
+              <div class="card-img-wrap">
+                <img src="images/gem.jpg" alt="Grand Egyptian Museum" />
+                <div class="card-overlay"><span class="view-btn">View Project →</span></div>
+              </div>
+              <h3>Grand Egyptian Museum</h3>
+            </a>
+            <p>A comprehensive booking and information portal dedicated to Egyptian history. Includes tickets & cinema reservations, historical insights, and name translation into Hieroglyphics.</p>
+            <div class="card-footer"><span class="tag">History</span><span class="tag">Booking</span><span class="tag">Interactive</span></div>
+          </article>
+
+          <article class="project-card" style="--card-delay:0.15s">
+            <a class="project-link" href="https://elking2007elking-spec.github.io/AKL-BETNA/" target="_blank" rel="noreferrer">
+              <div class="card-img-wrap">
+                <img src="images/aklbetna.jpg" alt="Akl-betna" />
+                <div class="card-overlay"><span class="view-btn">View Project →</span></div>
+              </div>
+              <h3>Akl-betna</h3>
+            </a>
+            <p>A specialized digital menu platform for a restaurant, focusing on intuitive user navigation and seamless browsing of the culinary offerings.</p>
+            <div class="card-footer"><span class="tag">Restaurant</span><span class="tag">Menu</span></div>
+          </article>
+
+          <article class="project-card" style="--card-delay:0.2s">
+            <a class="project-link" href="https://elking2007elking-spec.github.io/ANIMAL-KINGDOM/" target="_blank" rel="noreferrer">
+              <div class="card-img-wrap">
+                <img src="images/animals.jpg" alt="Animal Kingdom" />
+                <div class="card-overlay"><span class="view-btn">View Project →</span></div>
+              </div>
+              <h3>Animal Kingdom</h3>
+            </a>
+            <p>An educational, documentary-style website designed for children, offering accurate and engaging information about various animal species.</p>
+            <div class="card-footer"><span class="tag">Education</span><span class="tag">Children</span></div>
+          </article>
+
+          <article class="project-card" style="--card-delay:0.25s">
+            <a class="project-link" href="https://elking2007elking-spec.github.io/CASHIER/" target="_blank" rel="noreferrer">
+              <div class="card-img-wrap">
+                <img src="images/cashier.jpg" alt="Cashier" />
+                <div class="card-overlay"><span class="view-btn">View Project →</span></div>
+              </div>
+              <h3>Cashier</h3>
+            </a>
+            <p>A sophisticated cashier management system featuring smart search capabilities and organized, category-based product classification to streamline the billing process.</p>
+            <div class="card-footer"><span class="tag">Management</span><span class="tag">Search</span></div>
+          </article>
+
+          <article class="project-card" style="--card-delay:0.3s">
+            <a class="project-link" href="https://elking2007elking-spec.github.io/disease-/" target="_blank" rel="noreferrer">
+              <div class="card-img-wrap">
+                <img src="images/disease.jpg.jpg" alt="Disease" />
+                <div class="card-overlay"><span class="view-btn">View Project →</span></div>
+              </div>
+              <h3>Disease</h3>
+            </a>
+            <p>A bilingual interactive web app for exploring common diseases, symptoms, prevention, and treatments. Built with smooth animations and fast search for a seamless experience.</p>
+            <div class="card-footer"><span class="tag">Bilingual</span><span class="tag">Health</span><span class="tag">Interactive</span></div>
+          </article>
+
+          <article class="project-card" style="--card-delay:0.35s">
+            <a class="project-link" href="https://elking2007elking-spec.github.io/mc-pharmacy/" target="_blank" rel="noreferrer">
+              <div class="card-img-wrap">
+                <img src="images/Screenshot 2026-06-07 183051.jpg" alt="MC Pharmacy" />
+                <div class="card-overlay"><span class="view-btn">View Project →</span></div>
+              </div>
+              <h3>MC Pharmacy</h3>
+            </a>
+            <p>A comprehensive pharmacy management platform with real-time inventory tracking, an intuitive billing interface for 100+ medications, and a data-driven analytics dashboard.</p>
+            <div class="card-footer"><span class="tag">Analytics</span><span class="tag">Inventory</span><span class="tag">Dashboard</span></div>
+          </article>
+
+          <article class="project-card" style="--card-delay:0.4s">
+            <a class="project-link" href="https://elking2007elking-spec.github.io/marq3a-killer/" target="_blank" rel="noreferrer">
+              <div class="card-img-wrap">
+                <img src="images/Screenshot 2026-06-07 182819.jpg" alt="Marq3a Killer" />
+                <div class="card-overlay"><span class="view-btn">View Project →</span></div>
+              </div>
+              <h3>Marq3a Killer</h3>
+            </a>
+            <p>A comprehensive study management tool to eliminate academic procrastination. Centralizes all learning materials — PDFs and videos — into a structured sequential playlist.</p>
+            <div class="card-footer"><span class="tag">Education</span><span class="tag">Productivity</span></div>
+          </article>
+
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-ornament">
+        <span class="deco-diamond">◆</span>
+        <span>Mohamed Walid Bayoumi</span>
+        <span class="deco-diamond">◆</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('starfield');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    function initStars() {
+      stars = [];
+      for (let i = 0; i < 180; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.4 + 0.2,
+          pulse: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.003 + 0.001
+        });
+      }
+    }
+    function drawStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      stars.forEach(s => {
+        s.pulse += s.speed;
+        const a = 0.3 + 0.5 * Math.abs(Math.sin(s.pulse));
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(220,220,255,${a})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(drawStars);
+    }
+    resize(); initStars(); drawStars();
+    window.addEventListener('resize', () => { resize(); initStars(); });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.project-card').forEach(c => observer.observe(c));
+  </script>
+</body>
+</html>
